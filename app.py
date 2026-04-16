@@ -1,5 +1,6 @@
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import json
+from datetime import datetime
 
 
 TASKS = [
@@ -19,6 +20,10 @@ class Handler(BaseHTTPRequestHandler):
             content_type = "application/json"
         elif self.path == "/health":
             body = json.dumps({"status": "ok"}).encode()
+            content_type = "application/json"
+        elif self.path == "/time":
+            current_time = datetime.now().isoformat()
+            body = json.dumps({"current_time": current_time}, ensure_ascii=False).encode()
             content_type = "application/json"
         else:
             self.send_response(404)
